@@ -1,4 +1,6 @@
-### Data Structure
+# Basic Example
+
+## Data Structure
 
 Create a basic structure that represents the lines of data
 
@@ -11,9 +13,9 @@ struct my_data
 };
 ```
 
-### Mappers
+## Mappers
 
-Template specializations of the mappers `fastcsv::to_csv<T>` and `fastcsv::from_csv<T>` are required to map data to 
+Template specializations of the mappers `fastcsv::to_csv<T>` and `fastcsv::from_csv<T>` are required to map data to
 csv files and vice-versa
 
 Implementations of `fastcsv::to_csv<T>` must inherit from `fastcsv::csv_writer` which gives access to the helper
@@ -41,12 +43,12 @@ struct fastcsv::from_csv<my_data> final : fastcsv::csv_reader
 {
     [[nodiscard]] my_data operator()() const
     {
-        return my_data{ read<int>), read<std::string>(), read<std::string>() };    
+        return my_data{ read<int>), read<std::string>(), read<std::string>() };
     }
 };
 ```
 
-### Headers
+## Headers
 
 ```cpp
 using namespace std::string_view_literals;
@@ -61,7 +63,7 @@ struct fastcsv::csv_headers<my_data> final
 };
 ```
 
-### Usage
+## Usage
 
 ```cpp
 void example()
