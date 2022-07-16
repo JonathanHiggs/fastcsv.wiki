@@ -1,5 +1,3 @@
-# Basic Example
-
 ### Data Structure
 
 Create a basic structure that represents the lines of data
